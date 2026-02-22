@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gambling er skatt på dumhet! Lær her hvorfor.</title>
+  <style>
+    :root{
+      --bg:#070210;
+      --card: rgba(10, 8, 24, .72);
+      --border: rgba(255,255,255,.10);
+      --text:#f7f2ff;
+      --muted: rgba(247,242,255,.75);
+      --neon1:#ff2bd6;
+      --neon2:#00e5ff;
+      --neon3:#8aff00;
+      --neon4:#ffd500;
+      --danger:#ff3b6b;
+      --ok:#7CFF6B;
+      --warn:#ffd500;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(255,43,214,.25), transparent 60%),
+        radial-gradient(900px 600px at 85% 35%, rgba(0,229,255,.22), transparent 60%),
+        radial-gradient(900px 600px at 50% 95%, rgba(138,255,0,.14), transparent 55%),
+        linear-gradient(180deg, #050012, #060115 40%, #040013);
+      overflow-x:hidden;
+    }
+
+    /* Disco flash overlay (toggled by class on body) */
+    body.disco::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(closest-side, rgba(255,43,214,.55), transparent 65%),
+        radial-gradient(closest-side, rgba(0,229,255,.45), transparent 65%),
+        radial-gradient(closest-side, rgba(138,255,0,.35), transparent 65%);
+      mix-blend-mode: screen;
+      filter: blur(10px) saturate(150%);
+      opacity:.55;
+      animation: strobe 0.18s linear infinite alternate;
+      z-index: 0;
+    }
+    @keyframes strobe{
+      0%{transform: translate3d(-1px,-2px,0) rotate(-0.2deg); opacity:.35;}
+      50%{transform: translate3d(2px,1px,0) rotate(0.2deg); opacity:.75;}
+      100%{transform: translate3d(-2px,2px,0) rotate(-0.25deg); opacity:.55;}
+    }
+
+    .wrap{
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      padding: 10px 0 6px;
+    }
+    h1{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:.2px;
+      line-height:1.15;
+      text-shadow:
+        0 0 10px rgba(255,43,214,.35),
+        0 0 18px rgba(0,229,255,.25);
+    }
+    .subtitle{
+      margin-top:6px;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .tag{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      box-shadow: 0 0 18px rgba(255,43,214,.10);
+      user-select:none;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap:14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02) 40%, transparent),
+                  var(--card);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow:
+        0 18px 44px rgba(0,0,0,.55),
+        0 0 30px rgba(0,229,255,.10);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow:hidden;
+    }
+    .card::after{
+      content:"";
+      position:absolute; inset:-2px;
+      border-radius: 20px;
+      pointer-events:none;
+      background: conic-gradient(from 90deg,
+        rgba(255,43,214,.55),
+        rgba(0,229,255,.55),
+        rgba(138,255,0,.45),
+        rgba(255,213,0,.50),
+        rgba(255,43,214,.55));
+      opacity:.10;
+      filter: blur(14px);
+    }
+
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+    label{font-size:12px; color: var(--muted);}
+
+    select, input[type="number"]{
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      outline:none;
+      box-shadow: 0 0 16px rgba(0,229,255,.08);
+    }
+    input[type="range"]{
+      width: 260px;
+      accent-color: var(--neon2);
+    }
+    .pill{
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 0 14px rgba(255,43,214,.08);
+      user-select:none;
+    }
+
+    .btn{
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--text);
+      background: linear-gradient(90deg, rgba(255,43,214,.22), rgba(0,229,255,.18));
+      box-shadow:
+        0 10px 24px rgba(0,0,0,.35),
+        0 0 18px rgba(255,43,214,.12);
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); filter: saturate(1.15) brightness(1.08);}
+    .btn:active{transform: translateY(0px); filter: saturate(1.05) brightness(1.0);}
+
+    .btn2{
+      background: rgba(255,255,255,.06);
+    }
+
+    .toggles{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    }
+    .toggle{
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      user-select:none;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: rgba(255,255,255,.25);
+      box-shadow: 0 0 10px rgba(255,255,255,.15);
+    }
+    .toggle.on{
+      color: var(--text);
+      border-color: rgba(0,229,255,.35);
+      box-shadow: 0 0 18px rgba(0,229,255,.10);
+    }
+    .toggle.on .dot{
+      background: var(--neon2);
+      box-shadow: 0 0 14px rgba(0,229,255,.55);
+    }
+    .toggle.on.pink{
+      border-color: rgba(255,43,214,.35);
+      box-shadow: 0 0 18px rgba(255,43,214,.10);
+    }
+    .toggle.on.pink .dot{
+      background: var(--neon1);
+      box-shadow: 0 0 14px rgba(255,43,214,.55);
+    }
+
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:10px;
+      position: relative;
+      z-index: 2;
+    }
+    @media (max-width: 650px){
+      .kpi{grid-template-columns: 1fr;}
+    }
+    .kpi .box{
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: rgba(0,0,0,.22);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+    }
+    .kpi .val{
+      font-size: 18px;
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(0,229,255,.18);
+    }
+    .kpi .lbl{font-size:12px; color: var(--muted);}
+
+    .good{color: var(--ok);}
+    .bad{color: var(--danger);}
+    .warn{color: var(--warn);}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+
+    .hr{height:1px; background: rgba(255,255,255,.12); margin: 12px 0;}
+
+    .hint{
+      border-left: 3px solid rgba(255,213,0,.55);
+      padding: 10px 12px;
+      background: rgba(255,213,0,.10);
+      border-radius: 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text);
+      position: relative;
+      z-index: 2;
+    }
+    .hint b{
+      color: var(--warn);
+      text-shadow: 0 0 10px rgba(255,213,0,.20);
+    }
+
+    .log{
+      height: 290px;
+      overflow:auto;
+      padding: 10px 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.30);
+      font-size: 13px;
+      line-height: 1.35;
+      position: relative;
+      z-index: 2;
+    }
+    .log .line{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255,255,255,.12);
+    }
+    .log .line:last-child{border-bottom:none;}
+
+    canvas{
+      width: 100%;
+      height: 220px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.30);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* “Hysterical” effects on win/lose */
+    .shake{
+      animation: shake .25s linear 1;
+    }
+    @keyframes shake{
+      0%{transform: translate(0,0) rotate(0deg)}
+      20%{transform: translate(-2px,1px) rotate(-0.4deg)}
+      40%{transform: translate(2px,-1px) rotate(0.4deg)}
+      60%{transform: translate(-1px,-2px) rotate(-0.3deg)}
+      80%{transform: translate(2px,2px) rotate(0.3deg)}
+      100%{transform: translate(0,0) rotate(0deg)}
+    }
+
+    .flash-win{
+      animation: flashWin .30s linear 1;
+    }
+    @keyframes flashWin{
+      0%{box-shadow: 0 0 0 rgba(0,0,0,0);}
+      50%{box-shadow: 0 0 40px rgba(138,255,0,.35), 0 0 80px rgba(0,229,255,.18);}
+      100%{box-shadow: 0 0 0 rgba(0,0,0,0);}
+    }
+
+    .flash-lose{
+      animation: flashLose .30s linear 1;
+    }
+    @keyframes flashLose{
+      0%{box-shadow: 0 0 0 rgba(0,0,0,0);}
+      50%{box-shadow: 0 0 44px rgba(255,59,107,.35), 0 0 90px rgba(255,43,214,.18);}
+      100%{box-shadow: 0 0 0 rgba(0,0,0,0);}
+    }
+
+    .footer{
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+
+<body class="disco">
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Gambling er skatt på dumhet! Lær her hvorfor.</h1>
+        <div class="subtitle">
+          Du spiller 10 runder. Hver runde satser du en andel av formuen (min 5%, maks 100%).
+          Standard: 90% tap / 10% gevinst (pedagogisk modell).
+          <span class="warn">Skru gjerne på “DISCO” og lyder</span> for maksimal Lotto-psykologi.
+        </div>
+      </div>
+      <div class="tag">Delbar • 1 fil • Hysterisk modus</div>
+    </header>
+
+    <div class="grid">
+      <div class="card" id="leftCard">
+        <div class="row" style="justify-content:space-between;">
+          <div class="row">
+            <div>
+              <label for="start">Startformue</label><br>
+              <select id="start">
+                <option value="1000">1 000 kr</option>
+                <option value="100000">100 000 kr</option>
+                <option value="1000000">1 000 000 kr</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="stakePct">Innsats (% av formue)</label><br>
+              <input id="stakePct" type="range" min="5" max="100" step="1" value="10">
+              <span class="pill"><span id="stakePctLbl">10</span>%</span>
+            </div>
+
+            <div>
+              <label for="pWin">Vinnersjanse</label><br>
+              <input id="pWin" type="number" min="0" max="100" step="1" value="10" style="width:120px;">
+              <span class="pill">%</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <button class="btn" id="newGame">Ny runde</button>
+            <button class="btn btn2" id="playOne">Spill 1</button>
+            <button class="btn" id="playAll">Spill 10</button>
+          </div>
+        </div>
+
+        <div class="hint">
+          <b>Poenget:</b> Når du satser prosent av formuen på et spill med negativ forventning,
+          blir det en formueskvern. Høy innsats = høy ruinrisiko.
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="toggles">
+          <div class="toggle on" id="toggleDisco" title="Blink og neon">
+            <span class="dot"></span> DISCO MODE
+          </div>
+          <div class="toggle on pink" id="toggleSound" title="Lyder ved vinn/tap">
+            <span class="dot"></span> LYD PÅ
+          </div>
+          <div class="pill">Tips: Trykk én gang i siden om lyd ikke spiller (nettlesere krever brukerklikk)</div>
+        </div>
+
+        <div class="kpi">
+          <div class="box">
+            <div class="lbl">Runde</div>
+            <div class="val"><span id="round">0</span>/10</div>
+          </div>
+          <div class="box">
+            <div class="lbl">Formue nå</div>
+            <div class="val mono" id="wealthNow">–</div>
+          </div>
+          <div class="box">
+            <div class="lbl">Endring fra start</div>
+            <div class="val mono" id="delta">–</div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <label>Hendelseslogg</label>
+        <div class="log" id="log"></div>
+      </div>
+
+      <div class="card" id="rightCard">
+        <div class="row" style="justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div style="font-weight:800; text-shadow:0 0 16px rgba(255,43,214,.22);">
+              Sannsynlighet etter 10 runder (simulert)
+            </div>
+            <div class="subtitle" style="margin-top:6px;">
+              Regnes lokalt i nettleseren. Mer innsats = mer “spenn” = mer ruin.
+            </div>
+          </div>
+          <div class="row">
+            <label for="sims">Simuleringer</label>
+            <select id="sims">
+              <option value="5000">5 000</option>
+              <option value="20000" selected>20 000</option>
+              <option value="100000">100 000</option>
+            </select>
+            <button class="btn btn2" id="recalc">Regn ut</button>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="box">
+            <div class="lbl">Ender rikere enn start</div>
+            <div class="val good mono" id="pRicher">–</div>
+          </div>
+          <div class="box">
+            <div class="lbl">Ender fattigere enn start</div>
+            <div class="val bad mono" id="pPoorer">–</div>
+          </div>
+          <div class="box">
+            <div class="lbl">Ruin (≈ 0 kr)</div>
+            <div class="val warn mono" id="pRuin">–</div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div style="font-weight:800; margin-bottom:6px; text-shadow:0 0 16px rgba(0,229,255,.18);">
+          Fordeling av sluttformue
+        </div>
+        <canvas id="hist" width="900" height="320"></canvas>
+
+        <div class="footer">
+          Modell: Tap = −innsats, gevinst = +innsats. Dette er pedagogikk, ikke offisiell Norsk Tipping-statistikk.
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // ---------- Formatting ----------
+  const fmtNOK = (n) => {
+    if (!isFinite(n)) return "–";
+    return n.toLocaleString("nb-NO", { style:"currency", currency:"NOK", maximumFractionDigits:0 });
+  };
+  const clamp = (n,a,b) => Math.max(a, Math.min(b,n));
+
+  // ---------- Elements ----------
+  const els = {
+    start: document.getElementById("start"),
+    stakePct: document.getElementById("stakePct"),
+    stakePctLbl: document.getElementById("stakePctLbl"),
+    pWin: document.getElementById("pWin"),
+    newGame: document.getElementById("newGame"),
+    playOne: document.getElementById("playOne"),
+    playAll: document.getElementById("playAll"),
+    round: document.getElementById("round"),
+    wealthNow: document.getElementById("wealthNow"),
+    delta: document.getElementById("delta"),
+    log: document.getElementById("log"),
+    sims: document.getElementById("sims"),
+    recalc: document.getElementById("recalc"),
+    pRicher: document.getElementById("pRicher"),
+    pPoorer: document.getElementById("pPoorer"),
+    pRuin: document.getElementById("pRuin"),
+    hist: document.getElementById("hist"),
+    leftCard: document.getElementById("leftCard"),
+    rightCard: document.getElementById("rightCard"),
+    toggleDisco: document.getElementById("toggleDisco"),
+    toggleSound: document.getElementById("toggleSound"),
+  };
+
+  // ---------- State ----------
+  let state = { startWealth: Number(els.start.value), wealth: Number(els.start.value), round: 0 };
+  let discoOn = true;
+  let soundOn = true;
+
+  function getParams(){
+    const startWealth = Number(els.start.value);
+    const stakePct = Number(els.stakePct.value);
+    const pWin = clamp(Number(els.pWin.value), 0, 100) / 100;
+    return { startWealth, stakePct, pWin };
+  }
+
+  // ---------- Hysterical sounds (WebAudio) ----------
+  let audioCtx = null;
+  function ensureAudio(){
+    if (!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended"){
+      audioCtx.resume().catch(()=>{});
+    }
+  }
+
+  function beep({freq=440, dur=0.08, type="sine", gain=0.05, detune=0}){
+    if (!soundOn) return;
+    ensureAudio();
+    if (!audioCtx) return;
+
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    o.detune.value = detune;
+
+    const t = audioCtx.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t);
+    o.stop(t + dur + 0.02);
+  }
+
+  function winSound(){
+    const base = 440;
+    beep({freq: base*1.00, dur: 0.08, type:"square", gain:0.06});
+    setTimeout(()=>beep({freq: base*1.26, dur: 0.08, type:"square", gain:0.06}), 60);
+    setTimeout(()=>beep({freq: base*1.50, dur: 0.10, type:"sawtooth", gain:0.06}), 120);
+    setTimeout(()=>beep({freq: base*2.00, dur: 0.12, type:"triangle", gain:0.05}), 200);
+  }
+
+  function loseSound(){
+    beep({freq: 220, dur: 0.12, type:"sawtooth", gain:0.06});
+    setTimeout(()=>beep({freq: 180, dur: 0.12, type:"sawtooth", gain:0.06}), 90);
+    setTimeout(()=>beep({freq: 140, dur: 0.14, type:"square", gain:0.05}), 180);
+  }
+
+  function clickSound(){
+    beep({freq: 900, dur: 0.03, type:"triangle", gain:0.04});
+  }
+
+  window.addEventListener("pointerdown", () => { ensureAudio(); }, { once:false });
+
+  // ---------- UI helpers ----------
+  function pulse(cardEl, klass){
+    if (!cardEl) return;
+    cardEl.classList.remove("flash-win","flash-lose","shake");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("shake", klass);
+    setTimeout(()=>cardEl.classList.remove("shake", klass), 400);
+  }
+
+  function appendLog(leftText, rightText, tone){
+    const div = document.createElement("div");
+    div.className = "line";
+    const left = document.createElement("div");
+    left.textContent = leftText;
+    const right = document.createElement("div");
+    right.className = "mono " + (tone || "");
+    right.textContent = rightText;
+    div.appendChild(left);
+    div.appendChild(right);
+    els.log.prepend(div);
+  }
+
+  function render(){
+    els.stakePctLbl.textContent = els.stakePct.value;
+    els.round.textContent = String(state.round);
+    els.wealthNow.textContent = fmtNOK(state.wealth);
+
+    const d = state.wealth - state.startWealth;
+    const pct = state.startWealth > 0 ? (d / state.startWealth) * 100 : 0;
+    const sign = d >= 0 ? "+" : "";
+    const cls = d >= 0 ? "good" : "bad";
+    els.delta.className = "val mono " + cls;
+    els.delta.textContent = `${sign}${fmtNOK(d)} (${sign}${pct.toFixed(1)}%)`;
+  }
+
+  function resetGame(){
+    const { startWealth } = getParams();
+    state.startWealth = startWealth;
+    state.wealth = startWealth;
+    state.round = 0;
+    els.log.innerHTML = "";
+    appendLog("Start:", fmtNOK(state.wealth), "");
+    render();
+  }
+
+  // ---------- Game logic ----------
+  function playOne(){
+    if (state.round >= 10) return;
+
+    const { stakePct, pWin } = getParams();
+    const stake = Math.max(0, state.wealth * (stakePct / 100));
+
+    if (stake <= 0 || state.wealth <= 0){
+      state.round = 10;
+      appendLog(`Runde ${state.round}:`, `Du er tom for penger.`, "warn");
+      pulse(els.leftCard, "flash-lose");
+      loseSound();
+      render();
+      return;
+    }
+
+    const won = Math.random() < pWin;
+    state.round += 1;
+
+    if (won){
+      state.wealth += stake;
+      appendLog(`Runde ${state.round}: GEWINST 🤯`, `+${fmtNOK(stake)} → ${fmtNOK(state.wealth)}`, "good");
+      pulse(els.leftCard, "flash-win");
+      winSound();
+    } else {
+      state.wealth -= stake;
+      if (state.wealth < 1) state.wealth = 0;
+      appendLog(`Runde ${state.round}: TAP 😵‍💫`, `−${fmtNOK(stake)} → ${fmtNOK(state.wealth)}`, "bad");
+      pulse(els.leftCard, "flash-lose");
+      loseSound();
+    }
+
+    if (discoOn){
+      document.body.classList.add("disco");
+      setTimeout(()=>document.body.classList.toggle("disco", true), 30);
+    }
+
+    render();
+  }
+
+  function playAll(){
+    while (state.round < 10 && state.wealth > 0){
+      playOne();
+    }
+    if (soundOn){
+      if (state.wealth > state.startWealth) winSound();
+      else loseSound();
+    }
+  }
+
+  // ---------- Simulation / histogram ----------
+  function simulateOnce(startWealth, stakePct, pWin){
+    let w = startWealth;
+    for (let i = 0; i < 10; i++){
+      if (w <= 0) return 0;
+      const stake = w * (stakePct / 100);
+      if (Math.random() < pWin) w += stake;
+      else w -= stake;
+      if (w < 1) w = 0;
+    }
+    return w;
+  }
+
+  function drawHistogram(values, startWealth){
+    const c = els.hist;
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0,0,c.width,c.height);
+
+    const bins = 26;
+    const maxRatio = 2;
+    const counts = new Array(bins+1).fill(0);
+
+    for (const v of values){
+      const ratio = startWealth > 0 ? v / startWealth : 0;
+      if (ratio >= maxRatio) counts[bins] += 1;
+      else {
+        const idx = Math.floor((ratio / maxRatio) * bins);
+        counts[clamp(idx, 0, bins-1)] += 1;
+      }
+    }
+
+    const maxCount = Math.max(...counts, 1);
+    const pad = 18;
+    const w = c.width, h = c.height;
+    const innerW = w - pad*2;
+    const innerH = h - pad*2;
+
+    ctx.strokeStyle = "rgba(255,255,255,.18)";
+    ctx.beginPath();
+    ctx.moveTo(pad, h-pad);
+    ctx.lineTo(w-pad, h-pad);
+    ctx.stroke();
+
+    const barW = innerW / counts.length;
+
+    for (let i = 0; i < counts.length; i++){
+      const barH = (counts[i] / maxCount) * (innerH * 0.95);
+      const x = pad + i * barW;
+      const y = (h - pad) - barH;
+
+      const a = 0.20 + (i % 3) * 0.07;
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.fillRect(x+1, y, Math.max(1, barW-2), barH);
+    }
+
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    ctx.font = "14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace";
+    ctx.fillText("0×", pad, pad);
+    ctx.fillText("2×", w-pad-28, pad);
+    ctx.fillText("2×+", w-pad-44, h-pad+14);
+  }
+
+  function recalcProbabilities(){
+    const { startWealth, stakePct, pWin } = getParams();
+    const N = Number(els.sims.value);
+
+    let richer = 0, poorer = 0, ruin = 0;
+    const finals = new Array(N);
+
+    for (let i = 0; i < N; i++){
+      const w = simulateOnce(startWealth, stakePct, pWin);
+      finals[i] = w;
+      if (w <= 0) ruin++;
+      if (w > startWealth) richer++;
+      else if (w < startWealth) poorer++;
+    }
+
+    const pr = (richer / N) * 100;
+    const pp = (poorer / N) * 100;
+    const pu = (ruin / N) * 100;
+
+    els.pRicher.textContent = pr.toFixed(1) + "%";
+    els.pPoorer.textContent = pp.toFixed(1) + "%";
+    els.pRuin.textContent = pu.toFixed(1) + "%";
+
+    drawHistogram(finals, startWealth);
+    pulse(els.rightCard, "flash-win");
+    clickSound();
+  }
+
+  // ---------- Toggles ----------
+  function setToggle(el, on){
+    el.classList.toggle("on", !!on);
+  }
+
+  function toggleDisco(){
+    discoOn = !discoOn;
+    document.body.classList.toggle("disco", discoOn);
+    setToggle(els.toggleDisco, discoOn);
+    clickSound();
+  }
+  function toggleSound(){
+    soundOn = !soundOn;
+    setToggle(els.toggleSound, soundOn);
+    if (soundOn) { ensureAudio(); winSound(); }
+  }
+
+  // ---------- Events ----------
+  els.stakePct.addEventListener("input", () => { render(); });
+  els.start.addEventListener("change", () => { resetGame(); recalcProbabilities(); });
+  els.pWin.addEventListener("change", () => { recalcProbabilities(); });
+
+  els.newGame.addEventListener("click", () => { clickSound(); resetGame(); });
+  els.playOne.addEventListener("click", () => { clickSound(); playOne(); });
+  els.playAll.addEventListener("click", () => { clickSound(); playAll(); });
+
+  els.recalc.addEventListener("click", () => { recalcProbabilities(); });
+
+  els.toggleDisco.addEventListener("click", () => toggleDisco());
+  els.toggleSound.addEventListener("click", () => toggleSound());
+
+  // Init
+  document.body.classList.toggle("disco", true);
+  setToggle(els.toggleDisco, true);
+  setToggle(els.toggleSound, true);
+  resetGame();
+  recalcProbabilities();
+})();
+</script>
+</body>
+</html>
